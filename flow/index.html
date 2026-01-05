@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>流程图 - 分类索引</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f5f5f5;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+        .back-link {
+            color: #27ae60;
+            text-decoration: none;
+            margin-right: 15px;
+            font-size: 14px;
+        }
+        .back-link:hover {
+            text-decoration: underline;
+        }
+        h1 {
+            color: #27ae60;
+            font-size: 24px;
+        }
+        .subtitle {
+            color: #7f8c8d;
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+        .info-box {
+            background: #f0f9f4;
+            padding: 15px;
+            border-left: 4px solid #27ae60;
+            margin-bottom: 25px;
+            border-radius: 0 4px 4px 0;
+        }
+        .info-box strong {
+            color: #27ae60;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 15px;
+        }
+        .card {
+            padding: 18px;
+            border: 1px solid #e0e0e0;
+            border-radius: 6px;
+            transition: all 0.2s;
+        }
+        .card:hover {
+            border-color: #27ae60;
+            box-shadow: 0 2px 8px rgba(39, 174, 96, 0.2);
+        }
+        .card a {
+            text-decoration: none;
+            color: #2c3e50;
+        }
+        .card-title {
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: #2c3e50;
+        }
+        .card-desc {
+            font-size: 12px;
+            color: #7f8c8d;
+            margin-bottom: 8px;
+        }
+        .card-meta {
+            font-size: 11px;
+            color: #95a5a6;
+        }
+        .card-meta span {
+            margin-right: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <a href="../index.html" class="back-link">← 返回目录</a>
+            <h1>流程图（5种）</h1>
+        </div>
+
+        <p class="subtitle">业务流程与控制流 - 需求分析、业务设计、逻辑梳理</p>
+
+        <div class="info-box">
+            <strong>核心目的：</strong>描述业务流程、控制流、数据流<br>
+            <strong>使用阶段：</strong>需求分析、业务设计、逻辑梳理
+        </div>
+
+        <div class="grid">
+            <div class="card">
+                <a href="basic.html">
+                    <div class="card-title">基本流程图</div>
+                    <div class="card-desc">简单逻辑描述</div>
+                    <div class="card-meta">
+                        <span>符号体系：ANSI/ISO</span>
+                        <span>复杂度：低</span>
+                    </div>
+                </a>
+            </div>
+            <div class="card">
+                <a href="swimlane.html">
+                    <div class="card-title">跨职能流程图 / 泳道图</div>
+                    <div class="card-desc">多部门/角色协作</div>
+                    <div class="card-meta">
+                        <span>符号体系：ANSI + 泳道</span>
+                        <span>复杂度：中</span>
+                    </div>
+                </a>
+            </div>
+            <div class="card">
+                <a href="dfd.html">
+                    <div class="card-title">数据流程图（DFD）</div>
+                    <div class="card-desc">数据流向分析</div>
+                    <div class="card-meta">
+                        <span>符号体系：Gane/Sarson</span>
+                        <span>复杂度：中</span>
+                    </div>
+                </a>
+            </div>
+            <div class="card">
+                <a href="bpmn.html">
+                    <div class="card-title">业务流程图（BPMN）</div>
+                    <div class="card-desc">标准业务流程</div>
+                    <div class="card-meta">
+                        <span>符号体系：BPMN 2.0</span>
+                        <span>复杂度：高</span>
+                    </div>
+                </a>
+            </div>
+            <div class="card">
+                <a href="state.html">
+                    <div class="card-title">状态流程图</div>
+                    <div class="card-desc">状态生命周期</div>
+                    <div class="card-meta">
+                        <span>符号体系：UML State</span>
+                        <span>复杂度：中高</span>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

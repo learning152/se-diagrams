@@ -1,0 +1,1038 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>C4 上下文图 - C4 Context Diagram</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f5f5f5;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+        .back-link {
+            color: #e74c3c;
+            text-decoration: none;
+            margin-right: 15px;
+            font-size: 14px;
+        }
+        .back-link:hover {
+            text-decoration: underline;
+        }
+        h1 {
+            color: #e74c3c;
+            font-size: 26px;
+        }
+        .en-name {
+            color: #7f8c8d;
+            font-size: 14px;
+            margin-left: 10px;
+        }
+        .badges {
+            margin-bottom: 25px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .badge {
+            display: inline-block;
+            font-size: 11px;
+            padding: 4px 8px;
+            border-radius: 4px;
+        }
+        .badge-freq {
+            background: #e67e22;
+            color: #fff;
+        }
+        .badge-type {
+            background: #9b59b6;
+            color: #fff;
+        }
+        .badge-diff {
+            background: #95a5a6;
+            color: #fff;
+        }
+        .section {
+            margin-bottom: 35px;
+        }
+        .section-title {
+            font-size: 18px;
+            color: #2c3e50;
+            margin-bottom: 15px;
+            padding-left: 10px;
+            border-left: 4px solid #e74c3c;
+        }
+        .section-subtitle {
+            font-size: 14px;
+            color: #7f8c8d;
+            margin-bottom: 10px;
+            margin-top: -10px;
+        }
+        .info-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+        .info-table td {
+            padding: 8px 12px;
+            border-bottom: 1px solid #eee;
+        }
+        .info-table td:first-child {
+            color: #7f8c8d;
+            width: 120px;
+        }
+
+        /* C4 Diagram CSS */
+        .c4-diagram {
+            background: #f8f9fa;
+            padding: 40px;
+            border-radius: 8px;
+            margin: 20px 0;
+            overflow-x: auto;
+        }
+
+        /* C4 Person Box */
+        .c4-person {
+            background: linear-gradient(135deg, #e8f5e8 0%, #f0f9f0 100%);
+            border: 2px solid #27ae60;
+            border-radius: 25px;
+            padding: 15px 25px;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+            font-weight: 500;
+            color: #27ae60;
+            box-shadow: 0 2px 8px rgba(39, 174, 96, 0.2);
+        }
+        .c4-person-icon {
+            width: 40px;
+            height: 40px;
+            background: #27ae60;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .c4-person-icon svg {
+            width: 24px;
+            height: 24px;
+            fill: #fff;
+        }
+
+        /* C4 System Box */
+        .c4-system {
+            background: #fff;
+            border: 2px solid #3498db;
+            border-radius: 8px;
+            padding: 20px 30px;
+            display: inline-block;
+            font-size: 14px;
+            font-weight: 500;
+            color: #2c3e50;
+            box-shadow: 0 2px 8px rgba(52, 152, 219, 0.2);
+        }
+        .c4-system-external {
+            background: linear-gradient(135deg, #fef9e7 0%, #fdf2e9 100%);
+            border: 2px dashed #f39c12;
+            color: #f39c12;
+        }
+        .c4-system-icon {
+            width: 24px;
+            height: 24px;
+            margin-right: 8px;
+        }
+
+        /* C4 Relationship */
+        .c4-relationship {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .c4-relationship-line {
+            height: 2px;
+            background: #7f8c8d;
+            flex-grow: 1;
+            min-width: 40px;
+        }
+        .c4-relationship-label {
+            background: #7f8c8d;
+            color: #fff;
+            padding: 3px 10px;
+            border-radius: 3px;
+            font-size: 11px;
+            white-space: nowrap;
+        }
+
+        /* C4 Layers */
+        .c4-layers {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            align-items: center;
+        }
+        .c4-layer {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            padding: 15px 25px;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+        .c4-layer-number {
+            width: 40px;
+            height: 40px;
+            background: #9b59b6;
+            color: #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 16px;
+        }
+        .c4-layer.l1 { background: #e8f5e8; border-left: 4px solid #27ae60; }
+        .c4-layer.l2 { background: #e8f4f8; border-left: 4px solid #3498db; }
+        .c4-layer.l3 { background: #fef9e7; border-left: 4px solid #f39c12; }
+        .c4-layer.l4 { background: #f5f0f5; border-left: 4px solid #9b59b6; }
+
+        /* Symbol Table */
+        .symbol-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            overflow: hidden;
+            margin-top: 10px;
+        }
+        .symbol-table th {
+            background: #2c3e50;
+            color: #fff;
+            padding: 12px;
+            text-align: left;
+            font-weight: 600;
+        }
+        .symbol-table td {
+            padding: 10px 12px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        .symbol-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        /* Element Cards */
+        .element-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+        .element-card {
+            background: #fff;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 15px;
+            transition: all 0.2s;
+        }
+        .element-card:hover {
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            border-color: #3498db;
+        }
+        .element-card h4 {
+            color: #2c3e50;
+            margin-bottom: 8px;
+            font-size: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .element-card .description {
+            font-size: 13px;
+            color: #555;
+            line-height: 1.5;
+        }
+        .element-card .example {
+            background: #f8f9fa;
+            padding: 8px 10px;
+            border-radius: 4px;
+            font-size: 12px;
+            color: #7f8c8d;
+            margin-top: 8px;
+        }
+
+        /* Code Block */
+        .code-block {
+            background: #2c3e50;
+            color: #ecf0f1;
+            padding: 20px;
+            border-radius: 8px;
+            font-family: "Consolas", "Monaco", monospace;
+            font-size: 13px;
+            overflow-x: auto;
+            margin-top: 15px;
+            line-height: 1.5;
+        }
+        .code-block .comment { color: #7f8c8d; }
+        .code-block .keyword { color: #e74c3c; }
+        .code-block .string { color: #2ecc71; }
+        .code-block .type { color: #3498db; }
+
+        /* Tip Box */
+        .tip-box {
+            background: linear-gradient(135deg, #fef9e7 0%, #fdf2e9 100%);
+            padding: 20px;
+            border-left: 4px solid #f39c12;
+            border-radius: 4px;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+        .tip-box strong {
+            color: #e67e22;
+        }
+
+        /* Practice List */
+        .practice-list {
+            list-style: none;
+            padding: 0;
+        }
+        .practice-list li {
+            background: #fff;
+            border-left: 3px solid #3498db;
+            padding: 12px 15px;
+            margin-bottom: 10px;
+            border-radius: 0 4px 4px 0;
+            font-size: 14px;
+        }
+        .practice-list li strong {
+            color: #2c3e50;
+        }
+
+        /* Principle Box */
+        .principle-box {
+            background: linear-gradient(135deg, #e8f5e8 0%, #f0f9f0 100%);
+            border-left: 4px solid #27ae60;
+            padding: 15px 20px;
+            border-radius: 4px;
+            margin-bottom: 12px;
+        }
+        .principle-box h4 {
+            color: #27ae60;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+        .principle-box p {
+            font-size: 13px;
+            color: #555;
+            margin: 0;
+        }
+
+        /* Warning Box */
+        .warning-box {
+            background: linear-gradient(135deg, #fef5f5 0%, #fdf0f0 100%);
+            border-left: 4px solid #e74c3c;
+            padding: 15px 20px;
+            border-radius: 4px;
+            margin-bottom: 15px;
+        }
+        .warning-box strong {
+            color: #e74c3c;
+        }
+
+        /* Question Box */
+        .question-box {
+            background: linear-gradient(135deg, #f0f8ff 0%, #e8f4f8 100%);
+            border-left: 4px solid #3498db;
+            padding: 15px 20px;
+            border-radius: 4px;
+            margin-bottom: 12px;
+        }
+        .question-box h4 {
+            color: #3498db;
+            margin-bottom: 8px;
+            font-size: 14px;
+        }
+        .question-box p {
+            font-size: 13px;
+            color: #555;
+            margin: 0;
+        }
+
+        /* Context Diagram Container */
+        .context-diagram {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            padding: 30px;
+            min-height: 300px;
+        }
+
+        /* Central System */
+        .central-system {
+            background: #3498db;
+            color: #fff;
+            border: none;
+            padding: 30px 40px;
+            font-size: 16px;
+            border-radius: 8px;
+            box-shadow: 0 4px 16px rgba(52, 152, 219, 0.4);
+            z-index: 10;
+        }
+
+        /* Nav Links */
+        .nav-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+        .nav-links a {
+            color: #e74c3c;
+            text-decoration: none;
+            font-size: 14px;
+            padding: 8px 16px;
+            border: 1px solid #e74c3c;
+            border-radius: 4px;
+            transition: all 0.2s;
+        }
+        .nav-links a:hover {
+            background: #e74c3c;
+            color: #fff;
+        }
+
+        /* Tab Style */
+        .tab-container {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 20px;
+            margin-top: 15px;
+        }
+        .tab-title {
+            font-size: 15px;
+            color: #2c3e50;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #9b59b6;
+        }
+
+        /* Comparison Box */
+        .comparison-box {
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 15px 0;
+        }
+        .comparison-title {
+            font-weight: 600;
+            color: #e74c3c;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        .comparison-content {
+            display: flex;
+            gap: 20px;
+        }
+        .comparison-side {
+            flex: 1;
+            text-align: center;
+        }
+
+        /* Stakeholder Table */
+        .stakeholder-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+            margin-top: 15px;
+        }
+        .stakeholder-table th {
+            background: #27ae60;
+            color: #fff;
+            padding: 12px;
+            text-align: left;
+            font-weight: 600;
+        }
+        .stakeholder-table td {
+            padding: 10px 12px;
+            border-bottom: 1px solid #e0e0e0;
+            background: #f8f9fa;
+        }
+        .stakeholder-table tr:last-child td {
+            border-bottom: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <a href="index.html" class="back-link">← 常用图表</a>
+            <h1>C4 上下文图 <span class="en-name">C4 Context Diagram</span></h1>
+        </div>
+
+        <div class="badges">
+            <span class="badge badge-freq">⭐⭐⭐⭐ 高频</span>
+            <span class="badge badge-type">C4 架构模型</span>
+            <span class="badge badge-diff">难度：低</span>
+        </div>
+
+        <!-- 基本信息 -->
+        <div class="section">
+            <h2 class="section-title">什么是 C4 上下文图？</h2>
+            <p style="margin-bottom: 15px;">C4 模型是由 <strong>Simon Brown</strong> 提出的一种轻量级架构描述方法，通过四个层次的图表逐步展开软件系统的架构设计。<strong>上下文图（Context Diagram）</strong>是 C4 模型的第一层，也是最宏观的视角。</p>
+            <table class="info-table">
+                <tr>
+                    <td>英文名称</td>
+                    <td>C4 System Context Diagram</td>
+                </tr>
+                <tr>
+                    <td>所属分类</td>
+                    <td>C4 架构模型（Level 1：最高层）</td>
+                </tr>
+                <tr>
+                    <td>核心目的</td>
+                    <td>描述系统边界、用户及外部系统的交互关系</td>
+                </tr>
+                <tr>
+                    <td>使用场景</td>
+                    <td>架构设计入门、项目汇报、技术方案评审、需求分析</td>
+                </tr>
+                <tr>
+                    <td>典型受众</td>
+                    <td>利益相关者、产品经理、架构师、开发团队</td>
+                </tr>
+                <tr>
+                    <td>核心价值</td>
+                    <td>建立共同语言，明确系统边界，避免范围蔓延</td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- C4 模型概述 -->
+        <div class="section">
+            <h2 class="section-title">🏗️ C4 模型四层架构</h2>
+            <p class="section-subtitle">C4 = Context（上下文）→ Container（容器）→ Component（组件）→ Code（代码）</p>
+
+            <div class="c4-layers">
+                <div class="c4-layer l1">
+                    <div class="c4-layer-number">1</div>
+                    <div style="flex: 1;">
+                        <div style="font-weight: 600; color: #27ae60; margin-bottom: 5px;">System Context（系统上下文）</div>
+                        <div style="font-size: 13px; color: #555;">宏观视角：系统、用户、外部系统之间的关系</div>
+                        <div style="font-size: 12px; color: #7f8c8d; margin-top: 5px;">受众：所有人 | 难度：⭐</div>
+                    </div>
+                </div>
+
+                <div class="c4-layer l2">
+                    <div class="c4-layer-number">2</div>
+                    <div style="flex: 1;">
+                        <div style="font-weight: 600; color: #3498db; margin-bottom: 5px;">Container（容器）</div>
+                        <div style="font-size: 13px; color: #555;">单系统拆解：Web应用、移动App、数据库、消息队列等</div>
+                        <div style="font-size: 12px; color: #7f8c8d; margin-top: 5px;">受众：技术人员 | 难度：⭐⭐</div>
+                    </div>
+                </div>
+
+                <div class="c4-layer l3">
+                    <div class="c4-layer-number">3</div>
+                    <div style="flex: 1;">
+                        <div style="font-weight: 600; color: #f39c12; margin-bottom: 5px;">Component（组件）</div>
+                        <div style="font-size: 13px; color: #555;">容器内部结构：控制器、服务、仓储等组件</div>
+                        <div style="font-size: 12px; color: #7f8c8d; margin-top: 5px;">受众：开发人员 | 难度：⭐⭐⭐</div>
+                    </div>
+                </div>
+
+                <div class="c4-layer l4">
+                    <div class="c4-layer-number">4</div>
+                    <div style="flex: 1;">
+                        <div style="font-weight: 600; color: #9b59b6; margin-bottom: 5px;">Code（代码）</div>
+                        <div style="font-size: 13px; color: #555;">类级别的详细设计：类图、UML细节</div>
+                        <div style="font-size: 12px; color: #7f8c8d; margin-top: 5px;">受众：开发人员 | 难度：⭐⭐⭐⭐</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tip-box" style="margin-top: 20px;">
+                <strong>💡 C4 模型设计哲学</strong>
+                <ul style="margin: 8px 0 0 20px; font-size: 13px;">
+                    <li><strong>渐进式展开：</strong>从宏观到微观，逐层深入</li>
+                    <li><strong>受众分层：</strong>不同层次的图表面向不同受众</li>
+                    <li><strong>工具无关：</strong>可用白板、画图工具、代码生成</li>
+                    <li><strong>避免过度设计：</strong>只画必要的内容，保持简洁</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- 核心要素 -->
+        <div class="section">
+            <h2 class="section-title">📌 核心要素</h2>
+            <p class="section-subtitle">C4 上下文图由四个核心要素构成，每个要素都有特定的符号表示。</p>
+
+            <div class="element-grid">
+                <div class="element-card">
+                    <h4>
+                        <span style="width: 24px; height: 24px; background: #27ae60; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 12px;">1</span>
+                        Person（人员）
+                    </h4>
+                    <p class="description">使用系统的用户、角色或外部参与者。包括最终用户、管理员、第三方系统等。</p>
+                    <div class="example">示例：顾客、店员、系统管理员、外部支付系统</div>
+                </div>
+
+                <div class="element-card">
+                    <h4>
+                        <span style="width: 24px; height: 24px; background: #3498db; border-radius: 4px; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 12px;">2</span>
+                        Software System（软件系统）
+                    </h4>
+                    <p class="description">当前正在设计的软件系统本身，是上下文图的核心焦点，放置在图表中央。</p>
+                    <div class="example">示例：电商系统、订单管理系统、库存管理系统</div>
+                </div>
+
+                <div class="element-card">
+                    <h4>
+                        <span style="width: 24px; height: 24px; background: #f39c12; border-radius: 4px; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 12px;">3</span>
+                        External System（外部系统）
+                    </h4>
+                    <p class="description">与当前系统交互的第三方软件系统，位于系统边界之外，用虚线框表示。</p>
+                    <div class="example">示例：支付网关、物流系统、邮件服务、短信平台</div>
+                </div>
+
+                <div class="element-card">
+                    <h4>
+                        <span style="width: 24px; height: 24px; background: #7f8c8d; border-radius: 4px; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 12px;">4</span>
+                        Relationship（关系）
+                    </h4>
+                    <p class="description">描述各要素之间的交互关系，用带标签的箭头表示，说明交互方向和内容。</p>
+                    <div class="example">示例："使用"、"发送请求"、"获取数据"、"调用API"</div>
+                </div>
+            </div>
+
+            <!-- 符号对照表 -->
+            <h3 style="font-size: 15px; color: #2c3e50; margin: 25px 0 10px 0;">🔣 符号对照表</h3>
+            <table class="symbol-table">
+                <tr>
+                    <th>要素类型</th>
+                    <th>C4 符号</th>
+                    <th>颜色/样式</th>
+                    <th>说明</th>
+                </tr>
+                <tr>
+                    <td>人员（Person）</td>
+                    <td>👤 圆角矩形 + 人形图标</td>
+                    <td>绿色背景</td>
+                    <td>系统的用户或参与者</td>
+                </tr>
+                <tr>
+                    <td>软件系统（Software System）</td>
+                    <td>▭ 方形</td>
+                    <td>蓝色边框</td>
+                    <td>当前设计的系统</td>
+                </tr>
+                <tr>
+                    <td>外部系统（External System）</td>
+                    <td>▭ 方形</td>
+                    <td>橙色虚线边框</td>
+                    <td>第三方系统，边界外</td>
+                </tr>
+                <tr>
+                    <td>关系（Relationship）</td>
+                    <td>→ 箭头 + 文字标签</td>
+                    <td>灰色</td>
+                    <td>描述交互内容</td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- 关键问题 -->
+        <div class="section">
+            <h2 class="section-title">🎯 关键问题：三个核心问题</h2>
+            <p class="section-subtitle">绘制 C4 上下文图的过程，就是回答以下三个核心问题的过程。</p>
+
+            <div class="question-box">
+                <h4>❓ 问题一：系统是什么？</h4>
+                <p>明确<strong>当前系统</strong>的职责和边界。问自己：我们正在构建什么？这个系统要解决什么问题？</p>
+                <div style="background: #fff; padding: 10px; border-radius: 4px; margin-top: 8px; font-size: 12px;">
+                    <span style="color: #27ae60;">✅ 示例回答：</span>"我们正在构建一个电商系统，让用户可以在线浏览商品、下单购买、跟踪物流状态。"
+                </div>
+            </div>
+
+            <div class="question-box">
+                <h4>❓ 问题二：谁在使用？</h4>
+                <p>识别<strong>所有用户类型</strong>。不要只考虑普通用户，还要包括管理员、运营人员、客服等。</p>
+                <div style="background: #fff; padding: 10px; border-radius: 4px; margin-top: 8px; font-size: 12px;">
+                    <span style="color: #27ae60;">✅ 示例回答：</span>"买家（浏览商品、下单）、卖家（管理商品、处理订单）、管理员（系统配置、数据统计）"
+                </div>
+            </div>
+
+            <div class="question-box">
+                <h4>❓ 问题三：外部系统有哪些？</h4>
+                <p>识别<strong>需要交互的外部系统</strong>。这些系统不在你的控制范围内，但必须与它们协作。</p>
+                <div style="background: #fff; padding: 10px; border-radius: 4px; margin-top: 8px; font-size: 12px;">
+                    <span style="color: #27ae60;">✅ 示例回答：</span>"支付网关（处理支付）、物流系统（跟踪配送）、邮件服务（发送通知）、短信平台（验证码）"
+                </div>
+            </div>
+        </div>
+
+        <!-- 实战案例：电商系统 -->
+        <div class="section">
+            <h2 class="section-title">💼 实战案例：电商系统 C4 上下文图</h2>
+            <p class="section-subtitle">以一个典型的电商系统为例，展示完整的 C4 上下文图设计。</p>
+
+            <h3 style="font-size: 16px; color: #2c3e50; margin: 25px 0 15px 0;">📊 完整上下文图</h3>
+
+            <div class="c4-diagram">
+                <div class="context-diagram">
+                    <!-- 左侧用户 -->
+                    <div style="display: flex; flex-direction: column; gap: 30px;">
+                        <!-- 买家 -->
+                        <div class="c4-person">
+                            <div class="c4-person-icon">
+                                <svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+                            </div>
+                            <span>买家</span>
+                        </div>
+                        <!-- 卖家 -->
+                        <div class="c4-person">
+                            <div class="c4-person-icon">
+                                <svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+                            </div>
+                            <span>卖家</span>
+                        </div>
+                        <!-- 管理员 -->
+                        <div class="c4-person">
+                            <div class="c4-person-icon">
+                                <svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+                            </div>
+                            <span>管理员</span>
+                        </div>
+                    </div>
+
+                    <!-- 中间关系线 -->
+                    <div style="display: flex; flex-direction: column; gap: 10px; justify-content: center;">
+                        <div class="c4-relationship">
+                            <span style="font-size: 11px;">浏览商品</span>
+                            <div style="width: 30px; height: 2px; background: #7f8c8d;"></div>
+                            <div style="width: 0; height: 0; border-top: 4px solid transparent; border-bottom: 4px solid transparent; border-left: 8px solid #7f8c8d;"></div>
+                        </div>
+                        <div class="c4-relationship">
+                            <span style="font-size: 11px;">管理商品</span>
+                            <div style="width: 30px; height: 2px; background: #7f8c8d;"></div>
+                            <div style="width: 0; height: 0; border-top: 4px solid transparent; border-bottom: 4px solid transparent; border-left: 8px solid #7f8c8d;"></div>
+                        </div>
+                        <div class="c4-relationship">
+                            <span style="font-size: 11px;">系统管理</span>
+                            <div style="width: 30px; height: 2px; background: #7f8c8d;"></div>
+                            <div style="width: 0; height: 0; border-top: 4px solid transparent; border-bottom: 4px solid transparent; border-left: 8px solid #7f8c8d;"></div>
+                        </div>
+                    </div>
+
+                    <!-- 中央系统 -->
+                    <div class="central-system">
+                        电商系统
+                    </div>
+
+                    <!-- 右侧关系线 -->
+                    <div style="display: flex; flex-direction: column; gap: 10px; justify-content: center;">
+                        <div class="c4-relationship">
+                            <div style="width: 0; height: 0; border-top: 4px solid transparent; border-bottom: 4px solid transparent; border-right: 8px solid #7f8c8d;"></div>
+                            <div style="width: 30px; height: 2px; background: #7f8c8d;"></div>
+                            <span style="font-size: 11px;">处理支付</span>
+                        </div>
+                        <div class="c4-relationship">
+                            <div style="width: 0; height: 0; border-top: 4px solid transparent; border-bottom: 4px solid transparent; border-right: 8px solid #7f8c8d;"></div>
+                            <div style="width: 30px; height: 2px; background: #7f8c8d;"></div>
+                            <span style="font-size: 11px;">物流跟踪</span>
+                        </div>
+                        <div class="c4-relationship">
+                            <div style="width: 0; height: 0; border-top: 4px solid transparent; border-bottom: 4px solid transparent; border-right: 8px solid #7f8c8d;"></div>
+                            <div style="width: 30px; height: 2px; background: #7f8c8d;"></div>
+                            <span style="font-size: 11px;">发送通知</span>
+                        </div>
+                    </div>
+
+                    <!-- 右侧外部系统 -->
+                    <div style="display: flex; flex-direction: column; gap: 30px;">
+                        <div class="c4-system c4-system-external">
+                            支付网关
+                        </div>
+                        <div class="c4-system c4-system-external">
+                            物流系统
+                        </div>
+                        <div class="c4-system c4-system-external">
+                            邮件/短信服务
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 干系人分析表 -->
+            <h3 style="font-size: 16px; color: #2c3e50; margin: 25px 0 15px 0;">📋 干系人分析表</h3>
+            <table class="stakeholder-table">
+                <tr>
+                    <th>干系人</th>
+                    <th>类型</th>
+                    <th>核心需求</th>
+                    <th>主要交互</th>
+                </tr>
+                <tr>
+                    <td>买家</td>
+                    <td>主要用户</td>
+                    <td>浏览商品、下单支付、查看订单、申请退款</td>
+                    <td>使用 Web/App 进行购物</td>
+                </tr>
+                <tr>
+                    <td>卖家</td>
+                    <td>主要用户</td>
+                    <td>发布商品、管理库存、处理订单、查看销售数据</td>
+                    <td>使用商家后台管理商品</td>
+                </tr>
+                <tr>
+                    <td>管理员</td>
+                    <td>运维用户</td>
+                    <td>用户管理、权限配置、数据统计、系统监控</td>
+                    <td>使用管理后台配置系统</td>
+                </tr>
+                <tr>
+                    <td>支付网关</td>
+                    <td>外部系统</td>
+                    <td>处理支付请求、返回支付结果</td>
+                    <td>系统调用支付 API</td>
+                </tr>
+                <tr>
+                    <td>物流系统</td>
+                    <td>外部系统</td>
+                    <td>创建运单、查询物流状态</td>
+                    <td>系统同步订单信息</td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- 绘制要点 -->
+        <div class="section">
+            <h2 class="section-title">✨ 绘制要点与最佳实践</h2>
+
+            <h3 style="font-size: 15px; color: #2c3e50; margin: 20px 0 10px 0;">📐 布局原则</h3>
+            <ul class="practice-list">
+                <li><strong>系统居中：</strong>当前系统放在图表中央，是视觉焦点</li>
+                <li><strong>用户在左：</strong>人员用户放在左侧（阅读习惯）</li>
+                <li><strong>外部系统在右：</strong>第三方系统放在右侧</li>
+                <li><strong>避免交叉线：</strong>合理安排位置减少箭头交叉</li>
+                <li><strong>保持平衡：</strong>视觉元素分布均匀，不要一侧过于拥挤</li>
+            </ul>
+
+            <h3 style="font-size: 15px; color: #2c3e50; margin: 25px 0 10px 0;">🎯 关系标注规范</h3>
+            <table class="symbol-table">
+                <tr>
+                    <th>原则</th>
+                    <th>示例</th>
+                    <th>说明</th>
+                </tr>
+                <tr>
+                    <td>使用动词短语</td>
+                    <td>"浏览商品"、"处理支付"</td>
+                    <td>清晰描述交互动作</td>
+                </tr>
+                <tr>
+                    <td>保持简洁</td>
+                    <td>2-6 个字为宜</td>
+                    <td>过长的标签影响可读性</td>
+                </tr>
+                <tr>
+                    <td>双向标注</td>
+                    <td>请求 → 响应</td>
+                    <td>如有双向交互，分别标注</td>
+                </tr>
+                <tr>
+                    <td>避免技术术语</td>
+                    <td>用"下单"而非"POST /api/order"</td>
+                    <td>上下文图面向非技术人员</td>
+                </tr>
+            </table>
+
+            <h3 style="font-size: 15px; color: #2c3e50; margin: 25px 0 10px 0;">⚠️ 常见问题</h3>
+
+            <div class="warning-box">
+                <strong>Q: 上下文图和架构图有什么区别？</strong>
+                <p style="font-size: 13px; margin-top: 5px;">A: <strong>上下文图</strong>关注系统边界和外部交互（黑盒视角），<strong>架构图</strong>关注系统内部结构（白盒视角）。上下文图是架构设计的起点。</p>
+            </div>
+
+            <div class="warning-box">
+                <strong>Q: 外部系统画多少合适？</strong>
+                <p style="font-size: 13px; margin-top: 5px;">A: 只画出<strong>直接交互</strong>的外部系统。如果 A 系统通过 B 系统间接使用，则只画 B。避免将整个生态都画进去，保持焦点清晰。</p>
+            </div>
+
+            <div class="warning-box">
+                <strong>Q: 用户类型如何划分？</strong>
+                <p style="font-size: 13px; margin-top: 5px;">A: 按照<strong>角色/职责</strong>划分，而非按职位。例如"买家"和"卖家"是不同的角色，而"张三"是具体的一个人。使用角色名更通用。</p>
+            </div>
+        </div>
+
+        <!-- PlantUML 语法 -->
+        <div class="section">
+            <h2 class="section-title">🛠️ 工具实战：PlantUML C4 语法</h2>
+
+            <div class="code-block">
+<span class="comment">-- C4 上下文图 PlantUML 示例 --</span>
+<span class="keyword">@startuml</span>
+<span class="comment">-- 引入 C4 库（需要 PlantUML 支持 C4）</span>
+<span class="keyword">!include</span> <c4/C4_Container>
+
+<span class="comment">-- 定义人员</span>
+<span class="keyword">Person</span>(customer, <span class="string">"买家"</span>, <span class="string">"系统的最终用户"</span>)
+<span class="keyword">Person</span>(admin, <span class="string">"管理员"</span>, <span class="string">"系统管理人员"</span>)
+
+<span class="comment">-- 定义系统</span>
+<span class="keyword">System</span>(ecommerce, <span class="string">"电商系统"</span>, <span class="string">"在线购物平台"</span>)
+
+<span class="comment">-- 定义外部系统</span>
+<span class="keyword">System_Ext</span>(payment, <span class="string">"支付网关"</span>, <span class="string">"第三方支付服务"</span>)
+<span class="keyword">System_Ext</span>(logistics, <span class="string">"物流系统"</span>, <span class="string">"物流配送服务"</span>)
+
+<span class="comment">-- 定义关系</span>
+<span class="keyword">Rel</span>(customer, ecommerce, <span class="string">"浏览商品"</span>)
+<span class="keyword">Rel</span>(customer, ecommerce, <span class="string">"下单支付"</span>)
+<span class="keyword">Rel</span>(admin, ecommerce, <span class="string">"系统管理"</span>)
+<span class="keyword">Rel</span>(ecommerce, payment, <span class="string">"处理支付"</span>)
+<span class="keyword">Rel</span>(ecommerce, logistics, <span class="string">"同步订单"</span>)
+
+<span class="comment">-- 布局提示</span>
+<span class="keyword">Lay_R</span>(customer, ecommerce)
+<span class="keyword">Lay_R</span>(payment, logistics)
+
+<span class="keyword">@enduml</span>
+            </div>
+
+            <h3 style="font-size: 15px; color: #2c3e50; margin: 20px 0 10px 0;">Mermaid C4 语法（使用 C4 Plugin）</h3>
+            <div class="code-block">
+<span class="comment">-- Mermaid C4 上下文图示例 --</span>
+C4Context
+    title 电商系统上下文图
+
+    Person(customer, <span class="string">"买家"</span>)
+    Person(seller, <span class="string">"卖家"</span>)
+    Person(admin, <span class="string">"管理员"</span>)
+
+    System(ecommerce, <span class="string">"电商系统"</span>) {
+        <span class="comment">-- 下一层展开的内容</span>
+    }
+
+    System_Ext(payment, <span class="string">"支付网关"</span>)
+    System_Ext(logistics, <span class="string">"物流系统"</span>)
+
+    Rel(customer, ecommerce, <span class="string">"浏览商品"</span>)
+    Rel(customer, ecommerce, <span class="string">"下单支付"</span>)
+    Rel(seller, ecommerce, <span class="string">"管理商品"</span>)
+    Rel(admin, ecommerce, <span class="string">"系统管理"</span>)
+    Rel(ecommerce, payment, <span class="string">"处理支付"</span>)
+    Rel(ecommerce, logistics, <span class="string">"同步订单"</span>)
+            </div>
+
+            <h3 style="font-size: 15px; color: #2c3e50; margin: 20px 0 10px 0;">语法速查表</h3>
+            <table class="symbol-table">
+                <tr>
+                    <th>概念</th>
+                    <th>PlantUML C4</th>
+                    <th>Mermaid C4</th>
+                </tr>
+                <tr>
+                    <td>人员</td>
+                    <td><code>Person(name, label, desc)</code></td>
+                    <td><code>Person(id, label)</code></td>
+                </tr>
+                <tr>
+                    <td>系统</td>
+                    <td><code>System(name, label, desc)</code></td>
+                    <td><code>System(id, label)</code></td>
+                </tr>
+                <tr>
+                    <td>外部系统</td>
+                    <td><code>System_Ext(name, label, desc)</code></td>
+                    <td><code>System_Ext(id, label)</code></td>
+                </tr>
+                <tr>
+                    <td>关系</td>
+                    <td><code>Rel(from, to, label)</code></td>
+                    <td><code>Rel(from, to, label)</code></td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- 其他工具推荐 -->
+        <div class="section">
+            <h2 class="section-title">🔧 其他工具推荐</h2>
+
+            <div class="element-grid">
+                <div class="element-card">
+                    <h4>Structurizr</h4>
+                    <p class="description">C4 模型创始人 Simon Brown 开发的在线工具，专门支持 C4 模型。</p>
+                    <div class="example">网站：structurizr.com | 支持 DSL、Java、.NET、TypeScript SDK</div>
+                </div>
+
+                <div class="element-card">
+                    <h4>draw.io</h4>
+                    <p class="description">免费在线绘图工具，提供 C4 图形库，适合快速绘制。</p>
+                    <div class="example">搜索 "C4" 模板库，拖拽即可使用</div>
+                </div>
+
+                <div class="element-card">
+                    <h4>Mermaid Live Editor</h4>
+                    <p class="description">在线编辑 Mermaid 图表，支持 C4 扩展语法。</p>
+                    <div class="example">网站：mermaid.live | 实时预览</div>
+                </div>
+
+                <div class="element-card">
+                    <h4>Excalidraw</h4>
+                    <p class="description">手绘风格白板工具，适合团队协作绘制。</p>
+                    <div class="example">支持多人实时协作，导出 PNG/SVG</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 参考资源 -->
+        <div class="section">
+            <h2 class="section-title">📚 参考资源</h2>
+            <ul style="list-style: none; padding: 0;">
+                <li style="margin-bottom: 8px;">
+                    <a href="https://c4model.com/" target="_blank" style="color: #3498db; text-decoration: none;">C4 官方网站 - Simon Brown</a>
+                </li>
+                <li style="margin-bottom: 8px;">
+                    <a href="https://plantuml.com/c4" target="_blank" style="color: #3498db; text-decoration: none;">PlantUML C4 参考文档</a>
+                </li>
+                <li style="margin-bottom: 8px;">
+                    <a href="https://structurizr.com/quickstart" target="_blank" style="color: #3498db; text-decoration: none;">Structurizr 快速入门</a>
+                </li>
+                <li style="margin-bottom: 8px;">
+                    <a href="https://mermaid.js.org/syntax/c4.html" target="_blank" style="color: #3498db; text-decoration: none;">Mermaid C4 语法文档</a>
+                </li>
+            </ul>
+        </div>
+
+        <!-- 导航链接 -->
+        <div class="nav-links">
+            <a href="state_machine.html">← 状态机图</a>
+            <a href="erd.html">实体关系图 →</a>
+        </div>
+    </div>
+</body>
+</html>

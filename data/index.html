@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>数据图 - 分类索引</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f5f5f5;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+        .back-link {
+            color: #16a085;
+            text-decoration: none;
+            margin-right: 15px;
+            font-size: 14px;
+        }
+        .back-link:hover {
+            text-decoration: underline;
+        }
+        h1 {
+            color: #16a085;
+            font-size: 24px;
+        }
+        .subtitle {
+            color: #7f8c8d;
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+        .info-box {
+            background: #e8f8f5;
+            padding: 15px;
+            border-left: 4px solid #16a085;
+            margin-bottom: 25px;
+            border-radius: 0 4px 4px 0;
+        }
+        .info-box strong {
+            color: #16a085;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 15px;
+        }
+        .card {
+            padding: 18px;
+            border: 1px solid #e0e0e0;
+            border-radius: 6px;
+            transition: all 0.2s;
+        }
+        .card:hover {
+            border-color: #16a085;
+            box-shadow: 0 2px 8px rgba(22, 160, 133, 0.2);
+        }
+        .card a {
+            text-decoration: none;
+            color: #2c3e50;
+        }
+        .card-title {
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: #2c3e50;
+        }
+        .card-desc {
+            font-size: 12px;
+            color: #7f8c8d;
+            margin-bottom: 8px;
+        }
+        .card-meta {
+            font-size: 11px;
+            color: #95a5a6;
+        }
+        .card-meta span {
+            margin-right: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <a href="../index.html" class="back-link">← 返回目录</a>
+            <h1>数据图（4种）</h1>
+        </div>
+
+        <p class="subtitle">数据模型与流动 - 数据库设计、数据分析、数据仓库</p>
+
+        <div class="info-box">
+            <strong>核心目的：</strong>描述数据模型、数据流动、数据关系<br>
+            <strong>使用阶段：</strong>数据库设计、数仓设计、数据分析
+        </div>
+
+        <div class="grid">
+            <div class="card">
+                <a href="erd.html">
+                    <div class="card-title">实体关系图（ERD）</div>
+                    <div class="card-desc">数据模型设计</div>
+                    <div class="card-meta">
+                        <span>表结构、关系、约束</span>
+                        <span>复杂度：中</span>
+                    </div>
+                </a>
+            </div>
+            <div class="card">
+                <a href="dfd.html">
+                    <div class="card-title">数据流程图（DFD）</div>
+                    <div class="card-desc">数据流动分析</div>
+                    <div class="card-meta">
+                        <span>数据流向、处理过程</span>
+                        <span>复杂度：中</span>
+                    </div>
+                </a>
+            </div>
+            <div class="card">
+                <a href="lineage.html">
+                    <div class="card-title">数据血缘图</div>
+                    <div class="card-desc">数据来源和去向</div>
+                    <div class="card-meta">
+                        <span>数据依赖、影响分析</span>
+                        <span>复杂度：中高</span>
+                    </div>
+                </a>
+            </div>
+            <div class="card">
+                <a href="model.html">
+                    <div class="card-title">数据模型图</div>
+                    <div class="card-desc">概念/逻辑/物理模型</div>
+                    <div class="card-meta">
+                        <span>分层建模</span>
+                        <span>复杂度：中</span>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UML图 - 分类索引</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f5f5f5;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+        .back-link {
+            color: #f39c12;
+            text-decoration: none;
+            margin-right: 15px;
+            font-size: 14px;
+        }
+        .back-link:hover {
+            text-decoration: underline;
+        }
+        h1 {
+            color: #f39c12;
+            font-size: 24px;
+        }
+        .subtitle {
+            color: #7f8c8d;
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+        .info-box {
+            background: #fef9e7;
+            padding: 15px;
+            border-left: 4px solid #f39c12;
+            margin-bottom: 25px;
+            border-radius: 0 4px 4px 0;
+        }
+        .info-box strong {
+            color: #f39c12;
+        }
+        .section-label {
+            font-size: 13px;
+            color: #f39c12;
+            margin: 25px 0 10px 0;
+            font-weight: 600;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+        }
+        .card {
+            padding: 15px;
+            border: 1px solid #e0e0e0;
+            border-radius: 6px;
+            transition: all 0.2s;
+        }
+        .card:hover {
+            border-color: #f39c12;
+            box-shadow: 0 2px 8px rgba(243, 156, 18, 0.2);
+        }
+        .card a {
+            text-decoration: none;
+            color: #2c3e50;
+        }
+        .card-title {
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: #2c3e50;
+        }
+        .card-desc {
+            font-size: 12px;
+            color: #7f8c8d;
+            margin-bottom: 8px;
+        }
+        .card-meta {
+            font-size: 11px;
+            color: #95a5a6;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <a href="../index.html" class="back-link">← 返回目录</a>
+            <h1>UML图（14种）</h1>
+        </div>
+
+        <p class="subtitle">UML 2.x - 统一建模语言</p>
+
+        <div class="info-box">
+            <strong>UML = Unified Modeling Language</strong><br>
+            结构图（静态视图）6种 + 行为图（动态视图）8种
+        </div>
+
+        <div class="section-label">结构图（静态视图）- 6种</div>
+        <div class="grid">
+            <div class="card">
+                <a href="class.html">
+                    <div class="card-title">类图 ⭐⭐⭐⭐⭐</div>
+                    <div class="card-desc">Class Diagram - 类的结构、关系</div>
+                    <div class="card-meta">难度：中</div>
+                </a>
+            </div>
+            <div class="card">
+                <a href="object.html">
+                    <div class="card-title">对象图 ⭐⭐</div>
+                    <div class="card-desc">Object Diagram - 对象实例快照</div>
+                    <div class="card-meta">难度：低</div>
+                </a>
+            </div>
+            <div class="card">
+                <a href="component.html">
+                    <div class="card-title">组件图 ⭐⭐⭐⭐</div>
+                    <div class="card-desc">Component Diagram - 组件接口与依赖</div>
+                    <div class="card-meta">难度：中</div>
+                </a>
+            </div>
+            <div class="card">
+                <a href="deployment.html">
+                    <div class="card-title">部署图 ⭐⭐⭐</div>
+                    <div class="card-desc">Deployment Diagram - 节点与部署</div>
+                    <div class="card-meta">难度：中</div>
+                </a>
+            </div>
+            <div class="card">
+                <a href="package.html">
+                    <div class="card-title">包图 ⭐⭐⭐</div>
+                    <div class="card-desc">Package Diagram - 包的层次结构</div>
+                    <div class="card-meta">难度：低</div>
+                </a>
+            </div>
+            <div class="card">
+                <a href="composite.html">
+                    <div class="card-title">组合结构图 ⭐⭐</div>
+                    <div class="card-desc">Composite Structure - 类内部结构</div>
+                    <div class="card-meta">难度：高</div>
+                </a>
+            </div>
+        </div>
+
+        <div class="section-label">行为图（动态视图）- 8种</div>
+        <div class="grid">
+            <div class="card">
+                <a href="usecase.html">
+                    <div class="card-title">用例图 ⭐⭐⭐⭐⭐</div>
+                    <div class="card-desc">Use Case Diagram - 用户需求</div>
+                    <div class="card-meta">难度：低</div>
+                </a>
+            </div>
+            <div class="card">
+                <a href="activity.html">
+                    <div class="card-title">活动图 ⭐⭐⭐⭐</div>
+                    <div class="card-desc">Activity Diagram - 业务流程</div>
+                    <div class="card-meta">难度：中</div>
+                </a>
+            </div>
+            <div class="card">
+                <a href="state_machine.html">
+                    <div class="card-title">状态机图 ⭐⭐⭐⭐</div>
+                    <div class="card-desc">State Machine Diagram - 状态转换</div>
+                    <div class="card-meta">难度：中高</div>
+                </a>
+            </div>
+            <div class="card">
+                <a href="sequence.html">
+                    <div class="card-title">时序图 ⭐⭐⭐⭐⭐</div>
+                    <div class="card-desc">Sequence Diagram - 时间顺序交互</div>
+                    <div class="card-meta">难度：中</div>
+                </a>
+            </div>
+            <div class="card">
+                <a href="communication.html">
+                    <div class="card-title">通信图 ⭐⭐⭐</div>
+                    <div class="card-desc">Communication Diagram - 对象间协作</div>
+                    <div class="card-meta">难度：中</div>
+                </a>
+            </div>
+            <div class="card">
+                <a href="interaction_overview.html">
+                    <div class="card-title">交互概览图 ⭐⭐</div>
+                    <div class="card-desc">Interaction Overview - 交互高层视图</div>
+                    <div class="card-meta">难度：高</div>
+                </a>
+            </div>
+            <div class="card">
+                <a href="timing.html">
+                    <div class="card-title">时间图 ⭐⭐</div>
+                    <div class="card-desc">Timing Diagram - 状态随时间变化</div>
+                    <div class="card-meta">难度：高</div>
+                </a>
+            </div>
+            <div class="card">
+                <a href="protocol.html">
+                    <div class="card-title">协议状态机图 ⭐</div>
+                    <div class="card-desc">Protocol State Machine - 接口行为协议</div>
+                    <div class="card-meta">难度：高</div>
+                </a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

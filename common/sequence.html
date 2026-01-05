@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>时序图 - Sequence Diagram</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f5f5f5;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+        .back-link {
+            color: #e74c3c;
+            text-decoration: none;
+            margin-right: 15px;
+            font-size: 14px;
+        }
+        .back-link:hover {
+            text-decoration: underline;
+        }
+        h1 {
+            color: #e74c3c;
+            font-size: 26px;
+        }
+        .en-name {
+            color: #7f8c8d;
+            font-size: 14px;
+            margin-left: 10px;
+        }
+        .badges {
+            margin-bottom: 25px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+        .badge {
+            display: inline-block;
+            font-size: 11px;
+            padding: 4px 8px;
+            border-radius: 4px;
+        }
+        .badge-freq {
+            background: #e67e22;
+            color: #fff;
+        }
+        .badge-type {
+            background: #3498db;
+            color: #fff;
+        }
+        .badge-diff {
+            background: #95a5a6;
+            color: #fff;
+        }
+        .section {
+            margin-bottom: 35px;
+        }
+        .section-title {
+            font-size: 18px;
+            color: #2c3e50;
+            margin-bottom: 15px;
+            padding-left: 10px;
+            border-left: 4px solid #e74c3c;
+        }
+        .section-subtitle {
+            font-size: 14px;
+            color: #7f8c8d;
+            margin-bottom: 10px;
+            margin-top: -10px;
+        }
+        .info-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+        .info-table td {
+            padding: 8px 12px;
+            border-bottom: 1px solid #eee;
+        }
+        .info-table td:first-child {
+            color: #7f8c8d;
+            width: 120px;
+        }
+        /* Symbol Table */
+        .symbol-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            overflow: hidden;
+            margin-top: 10px;
+        }
+        .symbol-table th {
+            background: #2c3e50;
+            color: #fff;
+            padding: 12px;
+            text-align: left;
+            font-weight: 600;
+        }
+        .symbol-table td {
+            padding: 10px 12px;
+            border-bottom: 1px solid #e0e0e0;
+        }
+        .symbol-table tr:last-child td {
+            border-bottom: none;
+        }
+        .symbol-table .arrow-preview {
+            font-family: monospace;
+            font-size: 14px;
+        }
+        /* Sequence Diagram CSS Drawing */
+        .seq-diagram {
+            background: #fafafa;
+            padding: 20px;
+            border-radius: 8px;
+            overflow-x: auto;
+            font-size: 13px;
+        }
+        .seq-container {
+            display: flex;
+            min-width: 500px;
+            position: relative;
+        }
+        .seq-participant {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 0 20px;
+            position: relative;
+        }
+        .seq-participant-box {
+            background: #fff;
+            border: 2px solid #333;
+            border-radius: 4px;
+            padding: 8px 16px;
+            margin-bottom: 10px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+        .seq-participant-box.actor {
+            background: #ffeaa7;
+            border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+        }
+        .seq-lifeline {
+            width: 2px;
+            background: #95a5a6;
+            flex-grow: 1;
+            min-height: 150px;
+            position: relative;
+        }
+        .seq-activation {
+            position: absolute;
+            left: -5px;
+            width: 12px;
+            background: #3498db;
+            border-radius: 2px;
+        }
+        .seq-message {
+            position: absolute;
+            display: flex;
+            align-items: center;
+            font-size: 11px;
+            white-space: nowrap;
+        }
+        .seq-message-line {
+            height: 2px;
+            background: #333;
+            flex-grow: 1;
+        }
+        .seq-message-line.async {
+            background: repeating-linear-gradient(90deg, #333 0px, #333 4px, transparent 4px, transparent 8px);
+        }
+        .seq-message-line.return {
+            background: repeating-linear-gradient(90deg, #333 0px, #333 4px, transparent 4px, transparent 8px);
+        }
+        .seq-message-text {
+            position: absolute;
+            top: -18px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #fff;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-size: 11px;
+        }
+        .seq-fragment {
+            position: absolute;
+            border: 2px solid;
+            border-radius: 4px;
+            padding: 5px 10px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+        .seq-fragment-alt {
+            background: #fff3cd;
+            border-color: #ffc107;
+        }
+        .seq-fragment-loop {
+            background: #d1ecf1;
+            border-color: #17a2b8;
+        }
+        .seq-fragment-par {
+            background: #d4edda;
+            border-color: #28a745;
+        }
+        /* Tip Box */
+        .tip-box {
+            background: linear-gradient(135deg, #fef9e7 0%, #fdf2e9 100%);
+            padding: 20px;
+            border-left: 4px solid #f39c12;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+        .tip-box strong {
+            color: #e67e22;
+        }
+        /* Code Block */
+        .code-block {
+            background: #2c3e50;
+            color: #ecf0f1;
+            padding: 20px;
+            border-radius: 8px;
+            font-family: "Consolas", "Monaco", monospace;
+            font-size: 13px;
+            overflow-x: auto;
+            margin-top: 15px;
+            line-height: 1.5;
+        }
+        .code-block .comment {
+            color: #7f8c8d;
+        }
+        .code-block .keyword {
+            color: #e74c3c;
+        }
+        .code-block .string {
+            color: #2ecc71;
+        }
+        /* Fragment Examples */
+        .fragment-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+        .fragment-card {
+            background: #fff;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 15px;
+        }
+        .fragment-card h4 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+        .fragment-card .fragment-example {
+            background: #f8f9fa;
+            padding: 10px;
+            border-radius: 4px;
+            font-family: monospace;
+            font-size: 12px;
+        }
+        /* Best Practices */
+        .practice-list {
+            list-style: none;
+            padding: 0;
+        }
+        .practice-list li {
+            background: #fff;
+            border-left: 3px solid #3498db;
+            padding: 12px 15px;
+            margin-bottom: 10px;
+            border-radius: 0 4px 4px 0;
+            font-size: 14px;
+        }
+        .practice-list li strong {
+            color: #2c3e50;
+        }
+        /* Nav Links */
+        .nav-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+        }
+        .nav-links a {
+            color: #e74c3c;
+            text-decoration: none;
+            font-size: 14px;
+            padding: 8px 16px;
+            border: 1px solid #e74c3c;
+            border-radius: 4px;
+            transition: all 0.2s;
+        }
+        .nav-links a:hover {
+            background: #e74c3c;
+            color: #fff;
+        }
+        /* ASCII Diagram */
+        .ascii-diagram {
+            background: #2c3e50;
+            color: #ecf0f1;
+            padding: 20px;
+            border-radius: 8px;
+            font-family: "Consolas", "Monaco", monospace;
+            font-size: 12px;
+            overflow-x: auto;
+            line-height: 1.4;
+            white-space: pre;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <a href="index.html" class="back-link">← 常用图表</a>
+            <h1>时序图 <span class="en-name">Sequence Diagram</span></h1>
+        </div>
+
+        <div class="badges">
+            <span class="badge badge-freq">⭐⭐⭐⭐⭐ 高频</span>
+            <span class="badge badge-type">UML 行为图</span>
+            <span class="badge badge-diff">难度：中</span>
+        </div>
+
+        <!-- 基本信息 -->
+        <div class="section">
+            <h2 class="section-title">什么是时序图？</h2>
+            <p style="margin-bottom: 15px;">时序图（Sequence Diagram）是UML行为图中<strong>使用频率最高</strong>的图表之一，用于描述对象之间按时间顺序的交互过程。</p>
+            <table class="info-table">
+                <tr>
+                    <td>英文名称</td>
+                    <td>Sequence Diagram</td>
+                </tr>
+                <tr>
+                    <td>所属分类</td>
+                    <td>UML 行为图（动态视图）</td>
+                </tr>
+                <tr>
+                    <td>核心目的</td>
+                    <td>描述对象间按时间顺序的交互过程</td>
+                </tr>
+                <tr>
+                    <td>使用场景</td>
+                    <td>API设计、接口调用流程、问题排查、分布式追踪、用户交互流程</td>
+                </tr>
+                <tr>
+                    <td>典型受众</td>
+                    <td>开发人员、架构师、测试人员、产品经理</td>
+                </tr>
+                <tr>
+                    <td>核心价值</td>
+                    <td>清晰展示消息的时序关系，识别接口调用问题</td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- 核心要素 -->
+        <div class="section">
+            <h2 class="section-title">📌 核心要素：生命线 + 消息 + 激活条</h2>
+            <p class="section-subtitle">时序图由三个核心概念组成，理解它们是绘制时序图的基础。</p>
+
+            <div class="seq-diagram">
+                <div class="seq-container" style="height: 200px;">
+                    <!-- Participant A -->
+                    <div class="seq-participant" style="left: 50px;">
+                        <div class="seq-participant-box">用户</div>
+                        <div class="seq-lifeline"></div>
+                    </div>
+                    <!-- Participant B -->
+                    <div class="seq-participant" style="left: 200px;">
+                        <div class="seq-participant-box">系统</div>
+                        <div class="seq-lifeline">
+                            <div class="seq-activation" style="top: 30px; height: 80px;"></div>
+                        </div>
+                    </div>
+                    <!-- Participant C -->
+                    <div class="seq-participant" style="left: 350px;">
+                        <div class="seq-participant-box">数据库</div>
+                        <div class="seq-lifeline">
+                            <div class="seq-activation" style="top: 60px; height: 40px;"></div>
+                        </div>
+                    </div>
+
+                    <!-- Message 1 -->
+                    <div class="seq-message" style="left: 70px; top: 50px; width: 180px;">
+                        <div class="seq-message-line"></div>
+                        <span class="seq-message-text">发送请求</span>
+                    </div>
+
+                    <!-- Message 2 -->
+                    <div class="seq-message" style="left: 220px; top: 80px; width: 180px;">
+                        <div class="seq-message-line"></div>
+                        <span class="seq-message-text">查询数据</span>
+                    </div>
+
+                    <!-- Message 3 -->
+                    <div class="seq-message" style="left: 220px; top: 110px; width: 180px;">
+                        <div class="seq-message-line return"></div>
+                        <span class="seq-message-text">返回结果</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 消息类型 -->
+        <div class="section">
+            <h2 class="section-title">消息类型详解</h2>
+            <p class="section-subtitle">时序图中不同类型的消息用不同的箭头样式表示，选择正确的消息类型能准确传达交互语义。</p>
+
+            <table class="symbol-table">
+                <tr>
+                    <th>符号预览</th>
+                    <th>名称</th>
+                    <th>含义</th>
+                    <th>使用场景</th>
+                </tr>
+                <tr>
+                    <td class="arrow-preview">────→</td>
+                    <td><strong>同步消息 (Synchronous)</strong></td>
+                    <td>发送方等待接收方响应后继续</td>
+                    <td>常见的方法调用、RPC调用</td>
+                </tr>
+                <tr>
+                    <td class="arrow-preview">────>></td>
+                    <td><strong>异步消息 (Asynchronous)</strong></td>
+                    <td>发送方不等待响应，继续执行</td>
+                    <td>事件通知、消息队列</td>
+                </tr>
+                <tr>
+                    <td class="arrow-preview"><───</td>
+                    <td><strong>返回消息 (Return)</strong></td>
+                    <td>返回处理结果给调用方</td>
+                    <td>方法返回值、操作结果</td>
+                </tr>
+                <tr>
+                    <td class="arrow-preview">────→x</td>
+                    <td><strong>自调用 (Self Call)</strong></td>
+                    <td>对象内部方法调用</td>
+                    <td>递归调用、内部处理</td>
+                </tr>
+                <tr>
+                    <td class="arrow-preview">────→○</td>
+                    <td><strong>创建消息 (Create)</strong></td>
+                    <td>创建新对象的实例</td>
+                    <td>对象初始化、工厂模式</td>
+                </tr>
+                <tr>
+                    <td class="arrow-preview">────→□</td>
+                    <td><strong>销毁消息 (Destroy)</strong></td>
+                    <td>销毁对象实例</td>
+                    <td>资源释放、对象回收</td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- 组合片段（核心高级特性） -->
+        <div class="section">
+            <h2 class="section-title">🔥 组合片段 (Combined Fragments)</h2>
+            <p class="section-subtitle">组合片段是时序图的高级特性，用于表示复杂的控制结构，包括条件、循环、并行等。</p>
+
+            <div class="fragment-grid">
+                <div class="fragment-card">
+                    <h4>alt - 条件分支 (if-else)</h4>
+                    <div class="fragment-example">
+alt 成功条件
+    Bob -> Alice: 成功响应
+else 失败条件
+    Bob -> Alice: 失败响应
+end
+                    </div>
+                    <p style="font-size: 12px; color: #7f8c8d; margin-top: 8px;">最常见的片段，表示互斥的条件分支</p>
+                </div>
+
+                <div class="fragment-card">
+                    <h4>opt - 可选操作 (optional)</h4>
+                    <div class="fragment-example">
+opt 用户已登录
+    Alice -> Bob: 显示个人信息
+end
+                    </div>
+                    <p style="font-size: 12px; color: #7f8c8d; margin-top: 8px;">满足条件时才执行，相当于没有else的alt</p>
+                </div>
+
+                <div class="fragment-card">
+                    <h4>loop - 循环 (iteration)</h4>
+                    <div class="fragment-example">
+loop 每条记录
+    Alice -> Bob: 处理数据
+    Bob --> Alice: 返回结果
+end
+                    </div>
+                    <p style="font-size: 12px; color: #7f8c8d; margin-top: 8px;">重复执行消息序列，可标注循环次数</p>
+                </div>
+
+                <div class="fragment-card">
+                    <h4>par - 并行 (parallel)</h4>
+                    <div class="fragment-example">
+par
+    Alice -> Bob: 发送邮件
+and
+    Alice -> Charlie: 发送短信
+end
+                    </div>
+                    <p style="font-size: 12px; color: #7f8c8d; margin-top: 8px;">表示多条消息并行执行</p>
+                </div>
+
+                <div class="fragment-card">
+                    <h4>break - 中断</h4>
+                    <div class="fragment-example">
+loop 处理队列
+    alt 消息非法
+        break
+    end
+    Alice -> Bob: 处理消息
+end
+                    </div>
+                    <p style="font-size: 12px; color: #7f8c8d; margin-top: 8px;">中断当前执行流程</p>
+                </div>
+
+                <div class="fragment-card">
+                    <h4>critical - 关键区域</h4>
+                    <div class="fragment-example">
+critical
+    Alice -> Bob: 更新余额
+end
+                    </div>
+                    <p style="font-size: 12px; color: #7f8c8d; margin-top: 8px;">表示需要同步或原子操作的区域</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 实战案例 -->
+        <div class="section">
+            <h2 class="section-title">💼 实战案例：用户下单流程</h2>
+            <p class="section-subtitle">以电商下单场景为例，展示如何使用组合片段表达复杂的业务逻辑。</p>
+
+            <div class="ascii-diagram">
+   用户       前端页面      订单服务      库存服务      支付服务
+    │           │            │            │            │
+    │点击下单    │            │            │            │
+    │───────────│            │            │            │
+    │           │创建订单请求 │            │            │
+    │           │───────────→│            │            │
+    │           │            │            │            │
+    │           │            alt 库存检查 │            │
+    │           │            │            │            │
+    │           │            │检查库存    │            │
+    │           │            │───────────→│            │
+    │           │            │            │            │
+    │           │            │alt 有库存  │            │
+    │           │            │←───────────│            │
+    │           │            │库存充足    │            │
+    │           │            │            │            │
+    │           │            │锁定库存    │            │
+    │           │            │───────────→│            │
+    │           │            │创建订单    │            │
+    │           │            │───────────→│            │
+    │           │            │创建支付    │            │
+    │           │            │←───────────│            │
+    │           │            │支付链接    │            │
+    │           │            │            │            │
+    │           │            else 库存不足│            │
+    │           │            │←───────────│            │
+    │           │            │库存不足    │            │
+    │           │            │            │            │
+    │           │            end          │            │
+    │           │            │            │            │
+    │           │←───────────│            │            │
+    │           │返回支付链接 │            │            │
+    │←──────────│            │            │            │
+    │跳转支付    │            │            │            │
+    │           │            │            │            │
+            </div>
+        </div>
+
+        <!-- PlantUML 工具使用 -->
+        <div class="section">
+            <h2 class="section-title">🛠️ 工具实战：PlantUML 语法</h2>
+            <p class="section-subtitle">PlantUML是最流行的UML绘制工具之一，下面是完整的时序图语法示例。</p>
+
+            <div class="code-block">
+<span class="comment">-- 基础时序图示例 --</span>
+<span class="keyword">@startuml</span>
+<span class="comment">-- 定义参与者 --</span>
+<span class="keyword">actor</span> 用户
+<span class="keyword">participant</span> <span class="string">"前端页面"</span> <span class="keyword">as</span> Front
+<span class="keyword">participant</span> <span class="string">"订单服务"</span> <span class="keyword">as</span> Order
+<span class="keyword">database</span> 数据库
+
+<span class="comment">-- 自动编号消息 --</span>
+<span class="keyword">autonumber</span>
+
+<span class="comment">-- 交互流程 --</span>
+用户 -> Front : 点击下单
+Front -> Order : 创建订单请求
+
+<span class="comment">-- 激活生命线 --</span>
+<span class="keyword">activate</span> Order
+
+<span class="comment">-- 组合片段：条件判断 --</span>
+<span class="keyword">alt</span> 库存充足
+    Order -> 数据库 : 锁定库存
+    数据库 --> Order : 锁定成功
+    Order -> Order : 创建订单记录
+    Order --> Front : 返回订单号
+<span class="keyword">else</span> 库存不足
+    Order --> Front : 返回库存不足提示
+<span class="keyword">end</span>
+
+<span class="comment">-- 停用生命线 --</span>
+<span class="keyword">deactivate</span> Order
+Front --> 用户 : 显示结果
+
+<span class="keyword">@enduml</span>
+            </div>
+
+            <h3 style="font-size: 16px; color: #2c3e50; margin: 20px 0 10px 0;">常用快捷语法</h3>
+            <table class="symbol-table">
+                <tr>
+                    <th>快捷符号</th>
+                    <th>完整语法</th>
+                    <th>说明</th>
+                </tr>
+                <tr>
+                    <td><code>++</code></td>
+                    <td><code>activate</code></td>
+                    <td>激活目标生命线</td>
+                </tr>
+                <tr>
+                    <td><code>--</code></td>
+                    <td><code>deactivate</code></td>
+                    <td>停用源生命线</td>
+                </tr>
+                <tr>
+                    <td><code>**</code></td>
+                    <td><code>create</code></td>
+                    <td>创建对象</td>
+                </tr>
+                <tr>
+                    <td><code>!!</code></td>
+                    <td><code>destroy</code></td>
+                    <td>销毁对象</td>
+                </tr>
+                <tr>
+                    <td><code>return</code></td>
+                    <td><code>--></code></td>
+                    <td>返回消息</td>
+                </tr>
+            </table>
+        </div>
+
+        <!-- 绘制最佳实践 -->
+        <div class="section">
+            <h2 class="section-title">✨ 绘制最佳实践</h2>
+            <p class="section-subtitle">遵循这些实践可以让你的时序图更专业、更易理解。</p>
+
+            <ul class="practice-list">
+                <li><strong>保持简洁：</strong>一个时序图只表达一个核心交互场景，过于复杂的流程建议拆分成多个图</li>
+                <li><strong>时间顺序：</strong>从上到下严格按时间顺序排列，让读者能自然跟随时间流动</li>
+                <li><strong>参与者排列：</strong>发起者放左边，响应者放右边，按照交互频率排序邻近参与者</li>
+                <li><strong>消息命名：</strong>使用动词开头的短语，如"验证用户"、"创建订单"、"返回结果"</li>
+                <li><strong>合理使用片段：</strong>当逻辑简单时可以省略片段，复杂逻辑务必使用alt/loop等片段</li>
+                <li><strong>激活条使用：</strong>只在对象真正执行操作时绘制激活条，保持图表清晰</li>
+                <li><strong>编号规范：</strong>复杂流程使用autonumber自动编号，便于沟通时引用特定步骤</li>
+                <li><strong>注释补充：</strong>使用note标注关键业务规则或技术细节</li>
+            </ul>
+        </div>
+
+        <!-- 常见问题 -->
+        <div class="section">
+            <h2 class="section-title">❓ 常见问题解答</h2>
+
+            <div class="tip-box">
+                <p><strong>Q: 时序图和流程图有什么区别？</strong></p>
+                <p>A: 时序图强调<strong>对象之间的交互</strong>和<strong>时间顺序</strong>，适合展示多个对象协作；流程图强调<strong>控制流</strong>和<strong>逻辑分支</strong>，适合展示单一流程的处理步骤。</p>
+            </div>
+
+            <div class="tip-box">
+                <p><strong>Q: 什么时候该用组合片段？</strong></p>
+                <p>A: 当你的流程包含<strong>条件判断</strong>（用alt）、<strong>循环操作</strong>（用loop）、<strong>并行处理</strong>（用par）时，使用组合片段能让逻辑更清晰。简单的线性交互可以不使用。</p>
+            </div>
+
+            <div class="tip-box">
+                <p><strong>Q: 如何处理复杂的嵌套逻辑？</strong></p>
+                <p>A: 当嵌套层级超过3层时，建议将复杂流程拆分成多个时序图，或者使用"引用(ref)"的方式引用其他子图。过度嵌套会降低图表的可读性。</p>
+            </div>
+        </div>
+
+        <!-- 参考资源 -->
+        <div class="section">
+            <h2 class="section-title">📚 参考资源</h2>
+            <ul style="list-style: none; padding: 0;">
+                <li style="margin-bottom: 8px;">
+                    <a href="https://plantuml.com/zh-dark/sequence-diagram" target="_blank" style="color: #3498db; text-decoration: none;">PlantUML 时序图官方文档（中文）</a>
+                </li>
+                <li style="margin-bottom: 8px;">
+                    <a href="https://mermaid.nodejs.cn/syntax/sequenceDiagram.html" target="_blank" style="color: #3498db; text-decoration: none;">Mermaid 时序图语法文档</a>
+                </li>
+                <li style="margin-bottom: 8px;">
+                    <a href="https://www.cnblogs.com/cy568searchx/p/6227238.html" target="_blank" style="color: #3498db; text-decoration: none;">UML序列图总结（Loop、Opt、Par和Alt）</a>
+                </li>
+            </ul>
+        </div>
+
+        <!-- 导航链接 -->
+        <div class="nav-links">
+            <a href="class_diagram.html">← 类图</a>
+            <a href="usecase.html">用例图 →</a>
+        </div>
+    </div>
+</body>
+</html>

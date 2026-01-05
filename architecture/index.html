@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>架构图 - 分类索引</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f5f5f5;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+        .back-link {
+            color: #9b59b6;
+            text-decoration: none;
+            margin-right: 15px;
+            font-size: 14px;
+        }
+        .back-link:hover {
+            text-decoration: underline;
+        }
+        h1 {
+            color: #9b59b6;
+            font-size: 24px;
+        }
+        .subtitle {
+            color: #7f8c8d;
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+        .info-box {
+            background: #f8f5fa;
+            padding: 15px;
+            border-left: 4px solid #9b59b6;
+            margin-bottom: 25px;
+            border-radius: 0 4px 4px 0;
+        }
+        .info-box strong {
+            color: #9b59b6;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 15px;
+        }
+        .card {
+            padding: 18px;
+            border: 1px solid #e0e0e0;
+            border-radius: 6px;
+            transition: all 0.2s;
+        }
+        .card:hover {
+            border-color: #9b59b6;
+            box-shadow: 0 2px 8px rgba(155, 89, 182, 0.2);
+        }
+        .card a {
+            text-decoration: none;
+            color: #2c3e50;
+        }
+        .card-title {
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: #2c3e50;
+        }
+        .card-desc {
+            font-size: 12px;
+            color: #7f8c8d;
+            margin-bottom: 8px;
+        }
+        .card-meta {
+            font-size: 11px;
+            color: #95a5a6;
+        }
+        .card-meta span {
+            margin-right: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <a href="../index.html" class="back-link">← 返回目录</a>
+            <h1>架构图（9种）</h1>
+        </div>
+
+        <p class="subtitle">系统结构与层次 - 架构设计、技术方案评审、系统文档</p>
+
+        <div class="info-box">
+            <strong>核心目的：</strong>描述系统的整体结构、组成部分及其关系<br>
+            <strong>使用阶段：</strong>架构设计、技术方案评审、系统文档
+        </div>
+
+        <div class="grid">
+            <div class="card">
+                <a href="system.html">
+                    <div class="card-title">系统架构图</div>
+                    <div class="card-desc">系统边界、外部依赖</div>
+                    <div class="card-meta">
+                        <span>受众：利益相关者、架构师</span>
+                        <span>粒度：低</span>
+                    </div>
+                </a>
+            </div>
+            <div class="card">
+                <a href="application.html">
+                    <div class="card-title">应用架构图</div>
+                    <div class="card-desc">应用模块、层次结构</div>
+                    <div class="card-meta">
+                        <span>受众：开发团队、架构师</span>
+                        <span>粒度：中</span>
+                    </div>
+                </a>
+            </div>
+            <div class="card">
+                <a href="technical.html">
+                    <div class="card-title">技术架构图</div>
+                    <div class="card-desc">技术栈、中间件</div>
+                    <div class="card-meta">
+                        <span>受众：技术团队、运维</span>
+                        <span>粒度：中</span>
+                    </div>
+                </a>
+            </div>
+            <div class="card">
+                <a href="business.html">
+                    <div class="card-title">业务架构图</div>
+                    <div class="card-desc">业务域、业务流程</div>
+                    <div class="card-meta">
+                        <span>受众：业务人员、产品</span>
+                        <span>粒度：低</span>
+                    </div>
+                </a>
+            </div>
+            <div class="card">
+                <a href="data.html">
+                    <div class="card-title">数据架构图</div>
+                    <div class="card-desc">数据流向、存储</div>
+                    <div class="card-meta">
+                        <span>受众：数据工程师、DBA</span>
+                        <span>粒度：中高</span>
+                    </div>
+                </a>
+            </div>
+            <div class="card">
+                <a href="deployment.html">
+                    <div class="card-title">部署架构图</div>
+                    <div class="card-desc">物理部署、网络拓扑</div>
+                    <div class="card-meta">
+                        <span>受众：运维、SRE</span>
+                        <span>粒度：高</span>
+                    </div>
+                </a>
+            </div>
+            <div class="card">
+                <a href="network.html">
+                    <div class="card-title">网络架构图</div>
+                    <div class="card-desc">网络分区、安全边界</div>
+                    <div class="card-meta">
+                        <span>受众：网络工程师、安全</span>
+                        <span>粒度：高</span>
+                    </div>
+                </a>
+            </div>
+            <div class="card">
+                <a href="security.html">
+                    <div class="card-title">安全架构图</div>
+                    <div class="card-desc">安全防护、信任边界</div>
+                    <div class="card-meta">
+                        <span>受众：安全团队、审计</span>
+                        <span>粒度：中</span>
+                    </div>
+                </a>
+            </div>
+            <div class="card">
+                <a href="logical.html">
+                    <div class="card-title">逻辑架构图</div>
+                    <div class="card-desc">逻辑分层、职责划分</div>
+                    <div class="card-meta">
+                        <span>受众：架构师、开发团队</span>
+                        <span>粒度：中</span>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

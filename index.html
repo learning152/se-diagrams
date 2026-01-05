@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>软件工程设计图表 - 目录</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f5f5f5;
+            padding: 20px;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: #fff;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+        .subtitle {
+            text-align: center;
+            color: #7f8c8d;
+            margin-bottom: 40px;
+            font-size: 14px;
+        }
+        .nav {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #eee;
+        }
+        .nav a {
+            color: #3498db;
+            text-decoration: none;
+            padding: 8px 16px;
+            border-radius: 4px;
+            transition: background 0.2s;
+        }
+        .nav a:hover {
+            background: #ecf0f1;
+        }
+        .section {
+            margin-bottom: 40px;
+        }
+        .section-title {
+            font-size: 18px;
+            color: #2c3e50;
+            margin-bottom: 15px;
+            padding-left: 10px;
+            border-left: 4px solid #3498db;
+        }
+        .section-title.common {
+            border-left-color: #e74c3c;
+        }
+        .section-title.architecture {
+            border-left-color: #9b59b6;
+        }
+        .section-title.flow {
+            border-left-color: #27ae60;
+        }
+        .section-title.uml {
+            border-left-color: #f39c12;
+        }
+        .section-title.data {
+            border-left-color: #16a085;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+        }
+        .card {
+            padding: 15px;
+            border: 1px solid #e0e0e0;
+            border-radius: 6px;
+            transition: all 0.2s;
+        }
+        .card:hover {
+            border-color: #3498db;
+            box-shadow: 0 2px 8px rgba(52, 152, 219, 0.2);
+        }
+        .card.common {
+            background: #fdf2f2;
+            border-color: #fadbd8;
+        }
+        .card.common:hover {
+            border-color: #e74c3c;
+            box-shadow: 0 2px 8px rgba(231, 76, 60, 0.2);
+        }
+        .card a {
+            text-decoration: none;
+            color: #2c3e50;
+        }
+        .card-title {
+            font-weight: 600;
+            margin-bottom: 5px;
+            color: #2c3e50;
+        }
+        .card-desc {
+            font-size: 12px;
+            color: #7f8c8d;
+        }
+        .card.common .card-title {
+            color: #c0392b;
+        }
+        .badge {
+            display: inline-block;
+            font-size: 10px;
+            padding: 2px 6px;
+            border-radius: 3px;
+            margin-left: 5px;
+        }
+        .badge-common {
+            background: #e74c3c;
+            color: #fff;
+        }
+        .badge-freq {
+            background: #f39c12;
+            color: #fff;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #eee;
+            font-size: 12px;
+            color: #95a5a6;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>软件工程设计图表</h1>
+        <p class="subtitle">完整导航 - 共 50+ 种图表</p>
+
+        <div class="nav">
+            <a href="#common">常用图表</a>
+            <a href="#architecture">架构图</a>
+            <a href="#flow">流程图</a>
+            <a href="#uml">UML图</a>
+            <a href="#data">数据图</a>
+        </div>
+
+        <!-- 常用图表 -->
+        <div class="section" id="common">
+            <h2 class="section-title common">常用图表 <span class="badge badge-common">高频</span></h2>
+            <div class="grid">
+                <div class="card common">
+                    <a href="common/sequence.html">
+                        <div class="card-title">时序图 <span class="badge badge-freq">⭐⭐⭐⭐⭐</span></div>
+                        <div class="card-desc">Sequence Diagram - 时间顺序交互</div>
+                    </a>
+                </div>
+                <div class="card common">
+                    <a href="common/class_diagram.html">
+                        <div class="card-title">类图 <span class="badge badge-freq">⭐⭐⭐⭐⭐</span></div>
+                        <div class="card-desc">Class Diagram - 类结构与关系</div>
+                    </a>
+                </div>
+                <div class="card common">
+                    <a href="common/usecase.html">
+                        <div class="card-title">用例图 <span class="badge badge-freq">⭐⭐⭐⭐⭐</span></div>
+                        <div class="card-desc">Use Case Diagram - 用户需求</div>
+                    </a>
+                </div>
+                <div class="card common">
+                    <a href="common/component.html">
+                        <div class="card-title">组件图 <span class="badge badge-freq">⭐⭐⭐⭐</span></div>
+                        <div class="card-desc">Component Diagram - 组件接口与依赖</div>
+                    </a>
+                </div>
+                <div class="card common">
+                    <a href="common/activity.html">
+                        <div class="card-title">活动图 <span class="badge badge-freq">⭐⭐⭐⭐</span></div>
+                        <div class="card-desc">Activity Diagram - 业务流程</div>
+                    </a>
+                </div>
+                <div class="card common">
+                    <a href="common/state_machine.html">
+                        <div class="card-title">状态机图 <span class="badge badge-freq">⭐⭐⭐⭐</span></div>
+                        <div class="card-desc">State Machine Diagram - 状态转换</div>
+                    </a>
+                </div>
+                <div class="card common">
+                    <a href="common/c4_context.html">
+                        <div class="card-title">C4 上下文图 <span class="badge badge-freq">⭐⭐⭐⭐</span></div>
+                        <div class="card-desc">C4 Context - 系统边界与上下文</div>
+                    </a>
+                </div>
+                <div class="card common">
+                    <a href="common/erd.html">
+                        <div class="card-title">实体关系图 <span class="badge badge-freq">⭐⭐⭐⭐</span></div>
+                        <div class="card-desc">ERD - 数据库表结构与关系</div>
+                    </a>
+                </div>
+                <div class="card common">
+                    <a href="common/basic_flow.html">
+                        <div class="card-title">基本流程图 <span class="badge badge-freq">⭐⭐⭐⭐</span></div>
+                        <div class="card-desc">Flowchart - 简单逻辑描述</div>
+                    </a>
+                </div>
+                <div class="card common">
+                    <a href="common/swimlane.html">
+                        <div class="card-title">泳道图 <span class="badge badge-freq">⭐⭐⭐⭐</span></div>
+                        <div class="card-desc">Swimlane Diagram - 跨角色协作</div>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- 架构图 -->
+        <div class="section" id="architecture">
+            <h2 class="section-title architecture">架构图（9种）</h2>
+            <div class="grid">
+                <div class="card">
+                    <a href="architecture/system.html">
+                        <div class="card-title">系统架构图</div>
+                        <div class="card-desc">系统边界、外部依赖</div>
+                    </a>
+                </div>
+                <div class="card">
+                    <a href="architecture/application.html">
+                        <div class="card-title">应用架构图</div>
+                        <div class="card-desc">应用模块、层次结构</div>
+                    </a>
+                </div>
+                <div class="card">
+                    <a href="architecture/technical.html">
+                        <div class="card-title">技术架构图</div>
+                        <div class="card-desc">技术栈、中间件</div>
+                    </a>
+                </div>
+                <div class="card">
+                    <a href="architecture/business.html">
+                        <div class="card-title">业务架构图</div>
+                        <div class="card-desc">业务域、业务流程</div>
+                    </a>
+                </div>
+                <div class="card">
+                    <a href="architecture/data.html">
+                        <div class="card-title">数据架构图</div>
+                        <div class="card-desc">数据流向、存储</div>
+                    </a>
+                </div>
+                <div class="card">
+                    <a href="architecture/deployment.html">
+                        <div class="card-title">部署架构图</div>
+                        <div class="card-desc">物理部署、网络拓扑</div>
+                    </a>
+                </div>
+                <div class="card">
+                    <a href="architecture/network.html">
+                        <div class="card-title">网络架构图</div>
+                        <div class="card-desc">网络分区、安全边界</div>
+                    </a>
+                </div>
+                <div class="card">
+                    <a href="architecture/security.html">
+                        <div class="card-title">安全架构图</div>
+                        <div class="card-desc">安全防护、信任边界</div>
+                    </a>
+                </div>
+                <div class="card">
+                    <a href="architecture/logical.html">
+                        <div class="card-title">逻辑架构图</div>
+                        <div class="card-desc">逻辑分层、职责划分</div>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- 流程图 -->
+        <div class="section" id="flow">
+            <h2 class="section-title flow">流程图（5种）</h2>
+            <div class="grid">
+                <div class="card">
+                    <a href="flow/basic.html">
+                        <div class="card-title">基本流程图</div>
+                        <div class="card-desc">简单逻辑描述</div>
+                    </a>
+                </div>
+                <div class="card">
+                    <a href="flow/swimlane.html">
+                        <div class="card-title">跨职能流程图/泳道图</div>
+                        <div class="card-desc">多部门/角色协作</div>
+                    </a>
+                </div>
+                <div class="card">
+                    <a href="flow/dfd.html">
+                        <div class="card-title">数据流程图（DFD）</div>
+                        <div class="card-desc">数据流向分析</div>
+                    </a>
+                </div>
+                <div class="card">
+                    <a href="flow/bpmn.html">
+                        <div class="card-title">业务流程图（BPMN）</div>
+                        <div class="card-desc">标准业务流程</div>
+                    </a>
+                </div>
+                <div class="card">
+                    <a href="flow/state.html">
+                        <div class="card-title">状态流程图</div>
+                        <div class="card-desc">状态生命周期</div>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- UML图 -->
+        <div class="section" id="uml">
+            <h2 class="section-title uml">UML图（14种）</h2>
+            <div class="grid">
+                <div class="card">
+                    <a href="uml/class.html">
+                        <div class="card-title">类图 <span class="badge badge-freq">⭐⭐⭐⭐⭐</span></div>
+                        <div class="card-desc">Class Diagram - 结构图</div>
+                    </a>
+                </div>
+                <div class="card">
+                    <a href="uml/object.html">
+                        <div class="card-title">对象图</div>
+                        <div class="card-desc">Object Diagram - 对象实例快照</div>
+                    </a>
+                </div>
+                <div class="card">
+                    <a href="uml/component.html">
+                        <div class="card-title">组件图 <span class="badge badge-freq">⭐⭐⭐⭐</span></div>
+                        <div class="card-desc">Component Diagram - 结构图</div>
+                    </a>
+                </div>
+                <div class="card">
+                    <a href="uml/deployment.html">
+                        <div class="card-title">部署图</div>
+                        <div class="card-desc">Deployment Diagram - 结构图</div>
+                    </a>
+                </div>
+                <div class="card">
+                    <a href="uml/package.html">
+                        <div class="card-title">包图</div>
+                        <div class="card-desc">Package Diagram - 包的层次结构</div>
+                    </a>
+                </div>
+                <div class="card">
+                    <a href="uml/composite.html">
+                        <div class="card-title">组合结构图</div>
+                        <div class="card-desc">Composite Structure - 类内部结构</div>
+                    </a>
+                </div>
+                <div class="card">
+                    <a href="uml/usecase.html">
+                        <div class="card-title">用例图 <span class="badge badge-freq">⭐⭐⭐⭐⭐</span></div>
+                        <div class="card-desc">Use Case Diagram - 行为图</div>
+                    </a>
+                </div>
+                <div class="card">
+                    <a href="uml/activity.html">
+                        <div class="card-title">活动图 <span class="badge badge-freq">⭐⭐⭐⭐</span></div>
+                        <div class="card-desc">Activity Diagram - 行为图</div>
+                    </a>
+                </div>
+                <div class="card">
+                    <a href="uml/state_machine.html">
+                        <div class="card-title">状态机图 <span class="badge badge-freq">⭐⭐⭐⭐</span></div>
+                        <div class="card-desc">State Machine Diagram - 行为图</div>
+                    </a>
+                </div>
+                <div class="card">
+                    <a href="uml/sequence.html">
+                        <div class="card-title">时序图 <span class="badge badge-freq">⭐⭐⭐⭐⭐</span></div>
+                        <div class="card-desc">Sequence Diagram - 行为图</div>
+                    </a>
+                </div>
+                <div class="card">
+                    <a href="uml/communication.html">
+                        <div class="card-title">通信图</div>
+                        <div class="card-desc">Communication Diagram - 行为图</div>
+                    </a>
+                </div>
+                <div class="card">
+                    <a href="uml/interaction_overview.html">
+                        <div class="card-title">交互概览图</div>
+                        <div class="card-desc">Interaction Overview - 行为图</div>
+                    </a>
+                </div>
+                <div class="card">
+                    <a href="uml/timing.html">
+                        <div class="card-title">时间图</div>
+                        <div class="card-desc">Timing Diagram - 状态随时间变化</div>
+                    </a>
+                </div>
+                <div class="card">
+                    <a href="uml/protocol.html">
+                        <div class="card-title">协议状态机图</div>
+                        <div class="card-desc">Protocol State Machine - 接口行为协议</div>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- 数据图 -->
+        <div class="section" id="data">
+            <h2 class="section-title data">数据图（4种）</h2>
+            <div class="grid">
+                <div class="card">
+                    <a href="data/erd.html">
+                        <div class="card-title">实体关系图（ERD）</div>
+                        <div class="card-desc">数据模型设计</div>
+                    </a>
+                </div>
+                <div class="card">
+                    <a href="data/dfd.html">
+                        <div class="card-title">数据流程图（DFD）</div>
+                        <div class="card-desc">数据流动分析</div>
+                    </a>
+                </div>
+                <div class="card">
+                    <a href="data/lineage.html">
+                        <div class="card-title">数据血缘图</div>
+                        <div class="card-desc">数据来源和去向</div>
+                    </a>
+                </div>
+                <div class="card">
+                    <a href="data/model.html">
+                        <div class="card-title">数据模型图</div>
+                        <div class="card-desc">概念/逻辑/物理模型</div>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            软件工程设计图表完整导航 | 基于原始文档整理
+        </div>
+    </div>
+</body>
+</html>
